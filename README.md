@@ -92,13 +92,13 @@ const app = createAgentApp({
 ### 2 — Pull and run the Inspector
 
 ```bash
-docker pull ghcr.io/agentrail/agentrail-inspector:latest
+docker pull ghcr.io/yai-dev/agentrail-inspector:latest
 
 docker run -d \
   -p 8080:80 \
   -e AGENTRAIL_URL=http://host.docker.internal:3000 \
   --name inspector \
-  ghcr.io/agentrail/agentrail-inspector:latest
+  ghcr.io/yai-dev/agentrail-inspector:latest
 ```
 
 Then open [http://localhost:8080](http://localhost:8080).
@@ -139,7 +139,7 @@ docker compose up -d
 | `v<semver>` | Pinned release |
 | `sha-<short>` | Commit-pinned build |
 
-All images are published to `ghcr.io/agentrail/agentrail-inspector`.
+All images are published to `ghcr.io/yai-dev/agentrail-inspector`.
 
 ---
 

@@ -19,7 +19,7 @@ services:
   # Agentrail Inspector UI
   # Image is published to GHCR from the private agentrail-inspector-src repo.
   inspector:
-    image: ghcr.io/agentrail/agentrail-inspector:latest
+    image: ghcr.io/yai-dev/agentrail-inspector:latest
     environment:
       # Point to the agentrail app. When using Docker Compose networking,
       # use the service name as the host.
