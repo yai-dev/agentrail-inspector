@@ -1,0 +1,34 @@
+services:
+  # Your Agentrail application — replace the image/build section with your own.
+  # If you already have the app running elsewhere, remove this service and set
+  # AGENTRAIL_URL below to point at it.
+  agentrail-app:
+    image: your-registry/your-agentrail-app:latest
+    # build: .          # uncomment if building locally
+    environment:
+      DATA_DIR: /data
+      PORT: "3000"
+      OPENAI_API_KEY: "${OPENAI_API_KEY}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY}"
+    volumes:
+      - agentrail-data:/data
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  # Agentrail Inspector UI
+  # Image is published to GHCR from the private agentrail-inspector-src repo.
+  inspector:
+    image: ghcr.io/agentrail/agentrail-inspector:latest
+    environment:
+      # Point to the agentrail app. When using Docker Compose networking,
+      # use the service name as the host.
+      AGENTRAIL_URL: "http://agentrail-app:3000"
+    ports:
+      - "8080:80"
+    depends_on:
+      - agentrail-app
+    restart: unless-stopped
+
+volumes:
+  agentrail-data:
